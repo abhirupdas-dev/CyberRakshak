@@ -1,3 +1,10 @@
+window.addEventListener("load", () => {
+  const overlay = document.getElementById("welcomeOverlay");
+  if (!overlay) return;
+  const closeWelcome = () => overlay.classList.add("hide");
+  setTimeout(closeWelcome, 3200);
+  overlay.addEventListener("click", closeWelcome);
+});
 let scansCount = 0;
 let threatsCount = 0;
 
@@ -251,6 +258,11 @@ function analyzeMessage() {
   if (!msg) {
     out.innerHTML = `<div class="cidr-box"><small>STATUS</small><strong>Paste a message to analyze</strong></div>`;
     return;
+fetch("/api/scan-message", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ message: msg, score: score, verdict: status })
+  }).catch(() => {});
   }
 
   const lower = msg.toLowerCase();

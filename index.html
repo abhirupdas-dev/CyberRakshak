@@ -3,25 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CyberRakshak — NSEC Cybersecurity Portal</title>
+  <title>CyberRakshak — Cybersecurity Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=El+Messiri:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div id="welcomeOverlay" class="welcome-overlay">
+    <div class="welcome-content">
+      <div class="welcome-ornament">◆ &nbsp; ✦ &nbsp; ◆</div>
+      <h1 class="welcome-title">WELCOME TO<br>CYBER RAKSHAK</h1>
+      <div class="welcome-underline"></div>
+      <p class="welcome-tagline">Detect Scams. Defend Your Data. Stay One Step Ahead of Cyber Threats.</p>
+    </div>
+  </div>
+
   <div class="wrapper">
     <header class="header">
       <div class="brand">
         <h1>CyberRakshak</h1>
-        <p class="college-name">NETAJI SUBHASH ENGINEERING COLLEGE</p>
+        <p class="header-tagline">Verify Links. Check Passwords. Stop Scams Before They Strike.</p>
       </div>
 
-      <div class="stats-bar">
-        <div class="stat-pill">
-          <span class="stat-label">SCANS THIS SESSION</span>
-          <span class="stat-num" id="totalScans">0</span>
+      <div class="header-right">
+        <div class="portal-badge">
+          <span class="portal-label">OFFICIAL CYBERCRIME PORTAL</span>
+          <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer">cybercrime.gov.in ↗</a>
         </div>
-        <div class="stat-pill danger-pill">
-          <span class="stat-label">HIGH RISK</span>
-          <span class="stat-num" id="totalThreats">0</span>
+        <div class="helpline-badge">
+          <span class="portal-label">24×7 HELPLINE (INDIA)</span>
+          <strong>1930</strong>
         </div>
       </div>
     </header>
@@ -41,13 +53,12 @@
         <span class="card-action">Open Tool →</span>
       </div>
 
-     <div class="feature-card" data-tab="scam">
+      <div class="feature-card" data-tab="scam">
         <div class="card-badge">MODULE 03</div>
         <h2>Scam Message &amp; Report</h2>
         <p>Scan suspicious SMS, WhatsApp, or UPI messages for fraud signs and log a local report ticket.</p>
         <span class="card-action">Open Tool →</span>
       </div>
-
     </section>
 
     <main class="workspace">
@@ -61,7 +72,7 @@
           </div>
           <div class="sample-row">
             <span>Quick Test:</span>
-            <button class="chip" data-url="https://www.nsec.ac.in/index.php">Safe College Link</button>
+            <button class="chip" data-url="https://www.wikipedia.org">Safe Link</button>
             <button class="chip" data-url="https://bit.ly/free-bonus-claim-now">Shortened Link</button>
             <button class="chip" data-url="http://192.168.1.45/sbi-kyc-update@login.xyz?user=admin' OR 1=1--">Scam + SQLi Link</button>
           </div>
@@ -103,7 +114,7 @@
           <div class="sample-row">
             <span>Quick Test:</span>
             <button class="chip pw-chip" data-pw="123456">Weak</button>
-            <button class="chip pw-chip" data-pw="Nsec@2026">Medium</button>
+            <button class="chip pw-chip" data-pw="Cyber@2026">Medium</button>
             <button class="chip pw-chip" data-pw="K9!mP#4xLq2@zR8">Strong</button>
           </div>
           <div class="cidr-grid" id="pwOutput"></div>
@@ -121,7 +132,7 @@
             </div>
             <div class="sample-row">
               <span>Quick Test:</span>
-              <button class="chip msg-chip" data-msg="Hey, are we still meeting at college tomorrow at 10 AM?">Safe Chat</button>
+              <button class="chip msg-chip" data-msg="Hey, are we still meeting tomorrow at 10 AM?">Safe Chat</button>
               <button class="chip msg-chip" data-msg="URGENT: Your electricity bill is overdue. Power will be cut tonight. Call immediately and pay via UPI.">Fake Bill Scam</button>
               <button class="chip msg-chip" data-msg="Congratulations! You won Rs 25,000 lottery. Enter OTP and click bit.ly/claim-now to claim.">Lottery + OTP Scam</button>
             </div>
@@ -130,7 +141,7 @@
 
           <div class="panel-card">
             <h2>Report a Scam Incident</h2>
-            <p class="hint">Logs a local demo ticket in your browser without sending data anywhere.</p>
+            <p class="hint">Logs a report ticket and sends an alert if connected.</p>
             <div class="form-group">
               <label for="scamType">Scam Type</label>
               <select id="scamType">
@@ -152,8 +163,19 @@
     </main>
 
     <footer class="footer">
-      <span>CyberRakshak • Local Educational Tool</span>
-      <span>India Cybercrime Helpline: 1930 • cybercrime.gov.in</span>
+      <div class="stats-bar">
+        <div class="stat-pill">
+          <span class="stat-label">SCANS THIS SESSION</span>
+          <span class="stat-num" id="totalScans">0</span>
+        </div>
+        <div class="stat-pill danger-pill">
+          <span class="stat-label">HIGH RISK</span>
+          <span class="stat-num" id="totalThreats">0</span>
+        </div>
+      </div>
+      <div class="footer-note">
+        <span>CyberRakshak • Threat Detection Portal</span>
+      </div>
     </footer>
   </div>
 

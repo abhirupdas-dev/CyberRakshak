@@ -8,7 +8,10 @@ import requests
 app = Flask(__name__, static_folder=".", static_url_path="")
 
 VT_API_KEY = os.environ.get("VT_API_KEY", "")
+TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN", "")
+TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
 REPORTS_FILE = "reports.json"
+
 
 def load_reports():
     if not os.path.exists(REPORTS_FILE):
@@ -16,13 +19,26 @@ def load_reports():
     with open(REPORTS_FILE, "r", encoding="utf-8") as f:
         return json.load(f)
 
+
 def save_reports(data):
     with open(REPORTS_FILE, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2)
 
+
+def send_telegram(text):
+    if not (TELEGRAM_TOKEN and TELEGRAM_CHAT_ID):
+        return
+    requests.post(
+        f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage",
+        json={"chat_id": TELEGRAM_CHAT_ID, "text": text},
+        timeout=5
+    )
+
+
 @app.route("/")
 def home():
     return send_from_directory(".", "index.html")
+
 
 @app.route("/api/scan-url", methods=["POST"])
 def scan_url():
@@ -31,12 +47,22 @@ def scan_url():
     if not url:
         return jsonify({"error": "No URL provided"}), 400
 
-    vt_result = {"used": False, "malicious": 0, "suspicious": 0, "harmless": 0, "note": "Local scan only (add VT_API_KEY for live VirusTotal check)."}
+    vt_result = {
+        "used": False,
+        "malicious": 0,
+        "suspicious": 0,
+        "harmless": 0,
+        "note": "Local scan only (add VT_API_KEY for live VirusTotal check)."
+    }
 
     if VT_API_KEY:
         url_id = base64.urlsafe_b64encode(url.encode()).decode().strip("=")
         headers = {"x-apikey": VT_API_KEY}
-        resp = requests.get(f"https://www.virustotal.com/api/v3/urls/{url_id}", headers=headers, timeout=10)
+        resp = requests.get(
+            f"https://www.virustotal.com/api/v3/urls/{url_id}",
+            headers=headers,
+            timeout=10
+        )
         if resp.status_code == 200:
             stats = resp.json()["data"]["attributes"]["last_analysis_stats"]
             vt_result = {
@@ -47,10 +73,32 @@ def scan_url():
                 "note": "Verified via VirusTotal v3 API."
             }
         elif resp.status_code == 404:
-            requests.post("https://www.virustotal.com/api/v3/urls", headers=headers, data={"url": url}, timeout=10)
+            requests.post(
+                "https://www.virustotal.com/api/v3/urls",
+                headers=headers,
+                data={"url": url},
+                timeout=10
+            )
             vt_result["note"] = "Submitted to VirusTotal for first-time scan. Check again in 15 seconds."
 
+    send_telegram(
+        f"URL Scanned\nURL: {url}\nVT Malicious: {vt_result.get('malicious', 0)}"
+    )
     return jsonify({"url": url, "virustotal": vt_result})
+
+
+@app.route("/api/scan-message", methods=["POST"])
+def scan_message():
+    body = request.get_json() or {}
+    msg = body.get("message", "").strip()
+    score = body.get("score", 0)
+    verdict = body.get("verdict", "UNKNOWN")
+    if msg:
+        send_telegram(
+            f"Message Scanned\nVerdict: {verdict} ({score}/100)\nText: {msg[:300]}"
+        )
+    return jsonify({"status": "logged"})
+
 
 @app.route("/api/report", methods=["POST"])
 def submit_report():
@@ -66,11 +114,21 @@ def submit_report():
     reports = load_reports()
     reports.append(entry)
     save_reports(reports)
-    return jsonify({"status": "saved", "ticket_id": ticket_id, "total_reports": len(reports)})
+
+    send_telegram(
+        f"New Scam Report\nTicket: {ticket_id}\nType: {entry['scam_type']}\nTarget: {entry['target']}\nNotes: {entry['notes']}"
+    )
+    return jsonify({
+        "status": "saved",
+        "ticket_id": ticket_id,
+        "total_reports": len(reports)
+    })
+
 
 @app.route("/api/reports", methods=["GET"])
 def list_reports():
     return jsonify(load_reports())
+
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
