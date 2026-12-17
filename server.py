@@ -27,12 +27,14 @@ def save_reports(data):
 
 def send_telegram(text):
     if not (TELEGRAM_TOKEN and TELEGRAM_CHAT_ID):
+        print("Telegram skipped: TELEGRAM_TOKEN or TELEGRAM_CHAT_ID is missing.")
         return
-    requests.post(
+    r = requests.post(
         f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage",
         json={"chat_id": TELEGRAM_CHAT_ID, "text": text},
         timeout=5
     )
+    print("Telegram status:", r.status_code, r.text)
 
 
 @app.route("/")
