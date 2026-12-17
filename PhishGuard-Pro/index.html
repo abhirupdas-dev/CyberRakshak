@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberRakshak — NSEC Cybersecurity Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrapper">
+    <header class="header">
+      <div class="brand">
+        <h1>CyberRakshak</h1>
+        <p class="college-name">NETAJI SUBHASH ENGINEERING COLLEGE</p>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-pill">
+          <span class="stat-label">SCANS THIS SESSION</span>
+          <span class="stat-num" id="totalScans">0</span>
+        </div>
+        <div class="stat-pill danger-pill">
+          <span class="stat-label">HIGH RISK</span>
+          <span class="stat-num" id="totalThreats">0</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="card-grid">
+      <div class="feature-card active" data-tab="scanner">
+        <div class="card-badge">MODULE 01</div>
+        <h2>URL Threat Checker</h2>
+        <p>Inspect suspicious links for missing HTTPS, phishing keywords, raw IPs, and SQL injection patterns.</p>
+        <span class="card-action">Open Tool →</span>
+      </div>
+
+      <div class="feature-card" data-tab="password">
+        <div class="card-badge">MODULE 02</div>
+        <h2>Password Checker</h2>
+        <p>Test password strength, estimated crack time, and common weak patterns offline.</p>
+        <span class="card-action">Open Tool →</span>
+      </div>
+
+     <div class="feature-card" data-tab="scam">
+        <div class="card-badge">MODULE 03</div>
+        <h2>Scam Message &amp; Report</h2>
+        <p>Scan suspicious SMS, WhatsApp, or UPI messages for fraud signs and log a local report ticket.</p>
+        <span class="card-action">Open Tool →</span>
+      </div>
+
+    </section>
+
+    <main class="workspace">
+      <section id="tab-scanner" class="tab-panel active">
+        <div class="panel-card">
+          <h2>URL Threat Checker</h2>
+          <p class="hint">Paste any link below or click a sample button to test it safely inside your browser.</p>
+          <div class="input-row">
+            <input type="text" id="urlInput" placeholder="e.g. http://192.168.1.45/sbi-kyc-login.xyz?id=1' OR 1=1--" autocomplete="off" />
+            <button class="btn-primary" id="scanBtn">Check URL</button>
+          </div>
+          <div class="sample-row">
+            <span>Quick Test:</span>
+            <button class="chip" data-url="https://www.nsec.ac.in/index.php">Safe College Link</button>
+            <button class="chip" data-url="https://bit.ly/free-bonus-claim-now">Shortened Link</button>
+            <button class="chip" data-url="http://192.168.1.45/sbi-kyc-update@login.xyz?user=admin' OR 1=1--">Scam + SQLi Link</button>
+          </div>
+        </div>
+
+        <div class="panel-card console-card">
+          <div class="panel-title">Live Scan Output</div>
+          <pre id="consoleOutput">Ready. Paste a URL above or click a Quick Test button.</pre>
+        </div>
+
+        <div class="results-layout hidden" id="resultSection">
+          <div class="panel-card score-box">
+            <div class="panel-title">Risk Score</div>
+            <div class="score-circle" id="gaugeRing">
+              <div class="score-inner">
+                <span id="scoreNum">0</span>
+                <small>/ 100</small>
+              </div>
+            </div>
+            <div class="verdict" id="verdictBadge">Pending</div>
+            <p class="advice" id="adviceText"></p>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-title">Security Checks Performed</div>
+            <div id="checkList" class="check-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-password" class="tab-panel">
+        <div class="panel-card">
+          <h2>Password Strength Checker</h2>
+          <p class="hint">Type any sample password to check its strength and estimated crack time. Nothing leaves your browser.</p>
+          <div class="input-row">
+            <input type="text" id="pwInput" placeholder="Try e.g. Rahul@123 or K9!mP#4xLq2@zR" autocomplete="off" />
+            <button class="btn-primary" id="pwBtn">Check Strength</button>
+          </div>
+          <div class="sample-row">
+            <span>Quick Test:</span>
+            <button class="chip pw-chip" data-pw="123456">Weak</button>
+            <button class="chip pw-chip" data-pw="Nsec@2026">Medium</button>
+            <button class="chip pw-chip" data-pw="K9!mP#4xLq2@zR8">Strong</button>
+          </div>
+          <div class="cidr-grid" id="pwOutput"></div>
+        </div>
+      </section>
+
+      <section id="tab-scam" class="tab-panel">
+        <div class="two-col">
+          <div class="panel-card">
+            <h2>SMS / WhatsApp Scam Detector</h2>
+            <p class="hint">Paste any suspicious message (bank alert, KYC, job offer, parcel, or UPI request) to check for fraud patterns.</p>
+            <div class="form-group">
+              <textarea id="msgInput" rows="4" placeholder="e.g. URGENT: Your SBI KYC is blocked! Click http://bit.ly/sbi-kyc now or your account will be suspended."></textarea>
+              <button class="btn-primary" id="msgScanBtn">Analyze Message</button>
+            </div>
+            <div class="sample-row">
+              <span>Quick Test:</span>
+              <button class="chip msg-chip" data-msg="Hey, are we still meeting at college tomorrow at 10 AM?">Safe Chat</button>
+              <button class="chip msg-chip" data-msg="URGENT: Your electricity bill is overdue. Power will be cut tonight. Call immediately and pay via UPI.">Fake Bill Scam</button>
+              <button class="chip msg-chip" data-msg="Congratulations! You won Rs 25,000 lottery. Enter OTP and click bit.ly/claim-now to claim.">Lottery + OTP Scam</button>
+            </div>
+            <div id="msgOutput" class="cidr-grid"></div>
+          </div>
+
+          <div class="panel-card">
+            <h2>Report a Scam Incident</h2>
+            <p class="hint">Logs a local demo ticket in your browser without sending data anywhere.</p>
+            <div class="form-group">
+              <label for="scamType">Scam Type</label>
+              <select id="scamType">
+                <option value="Phishing Link">Phishing Link / Fake Website</option>
+                <option value="UPI / Banking Fraud">UPI / Banking Fraud</option>
+                <option value="Job / Task Scam">Fake Job / Telegram Scam</option>
+                <option value="SMS / WhatsApp Scam">Fake SMS / WhatsApp Alert</option>
+              </select>
+              <label for="scamTarget">Suspicious Link or Number</label>
+              <input type="text" id="scamTarget" placeholder="Paste URL or phone number" />
+              <label for="scamNotes">Description</label>
+              <textarea id="scamNotes" rows="3" placeholder="Short description..."></textarea>
+              <button class="btn-primary" id="reportBtn">Save Report</button>
+              <div id="reportLog" class="report-log"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>CyberRakshak • Local Educational Tool</span>
+      <span>India Cybercrime Helpline: 1930 • cybercrime.gov.in</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
