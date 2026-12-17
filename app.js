@@ -106,6 +106,24 @@ function runUrlScan(raw) {
   document.getElementById("totalThreats").textContent = threatsCount;
   logLine("Scan finished. Risk Score: " + score + "/100");
 
+  // External VirusTotal API check via Python backend
+  fetch("/api/scan-url", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ url: trimmed })
+  })
+    .then(r => r.json())
+    .then(data => {
+      if (data.virustotal && data.virustotal.used) {
+        logLine(`VirusTotal: ${data.virustotal.malicious} malicious, ${data.virustotal.suspicious} suspicious, ${data.virustotal.harmless} clean.`);
+      } else if (data.virustotal) {
+        logLine(`VirusTotal: ${data.virustotal.note}`);
+      }
+    })
+    .catch(() => {
+      logLine("Backend API offline — showing local browser results.");
+    });
+
   let color = "#22c55e";
   let verdict = "LIKELY SAFE";
   let advice = "No major red flags found. Still check the exact spelling before entering passwords or OTPs.";
@@ -280,9 +298,25 @@ document.querySelectorAll(".msg-chip").forEach(btn => {
   });
 });
 
-document.getElementById("reportBtn").addEventListener("click", () => {
+// Save scam reports to Python backend
+document.getElementById("reportBtn").addEventListener("click", async () => {
   const type = document.getElementById("scamType").value;
   const target = document.getElementById("scamTarget").value.trim() || "Unspecified Target";
-  const id = "CR-2026-" + Math.floor(1000 + Math.random() * 9000);
-  document.getElementById("reportLog").textContent = `Report saved locally. Ticket ID: ${id} (${type} — ${target})`;
+  const notes = document.getElementById("scamNotes").value.trim() || "No extra notes";
+  const log = document.getElementById("reportLog");
+  log.textContent = "Saving report to server...";
+
+  const resp = await fetch("/api/report", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ scam_type: type, suspicious_target: target, description: notes })
+  });
+  const data = await resp.json();
+  if (resp.ok) {
+    log.textContent = `Saved on server! Ticket ID: ${data.ticket_id} (Total stored: ${data.total_reports})`;
+    document.getElementById("scamTarget").value = "";
+    document.getElementById("scamNotes").value = "";
+  } else {
+    log.textContent = "Could not save report. Check server status.";
+  }
 });
