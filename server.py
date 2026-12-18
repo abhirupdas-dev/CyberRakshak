@@ -182,15 +182,24 @@ def check_phone():
         if digits_only and digits_only in "".join(ch for ch in r.get("target", "") if ch.isdigit())
     ]
 
+   scam_types = sorted(list({m.get("scam_type", "General") for m in matches}))
+    send_telegram(
+        f"Phone Checked\n"
+        f"Number: {formatted}\n"
+        f"Valid: {is_valid}\n"
+        f"Region: {region} ({op_name})\n"
+        f"Reported: {len(matches)}x"
+        + (f"\nTypes: {', '.join(scam_types)}" if scam_types else "")
+    )
+
     return jsonify({
         "formatted": formatted,
         "valid": is_valid,
         "region": region,
         "carrier": op_name,
         "reported_count": len(matches),
-        "scam_types": sorted(list({m.get("scam_type", "General") for m in matches})),
+        "scam_types": scam_types,
     })
-
 
 # 5. Protected admin endpoint (requires X-Admin-Key header)
 @app.route("/api/reports", methods=["GET"])
