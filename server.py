@@ -3,9 +3,11 @@ import json
 import base64
 from datetime import datetime
 from flask import Flask, request, jsonify, send_from_directory
+from flask_cors import CORS
 import requests
 
 app = Flask(__name__, static_folder=".", static_url_path="")
+CORS(app)
 
 VT_API_KEY = os.environ.get("VT_API_KEY", "")
 TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN", "")

@@ -515,44 +515,69 @@ input[type="text"]:focus, select:focus, textarea:focus {
 
 .welcome-title {
   font-family: "Cinzel Decorative", "El Messiri", serif;
-  font-size: clamp(2rem
-.captcha-card {
-  max-width: 440px;
-  width: 100%;
-  background: var(--glass);
-  border: 1px solid var(--accent);
-  backdrop-filter: blur(14px);
-  border-radius: 14px;
-  padding: 28px 24px;
-  text-align: center;
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
-}
-
-.captcha-title {
-  font-family: "Cinzel Decorative", "El Messiri", serif;
-  font-size: 1.45rem;
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  font-weight: 900;
+  line-height: 1.2;
   color: #f8fafc;
-  margin-bottom: 6px;
+  letter-spacing: 1.2px;
+  text-shadow: 0 0 28px rgba(56, 189, 248, 0.35);
+  opacity: 0;
+  animation: fadeSlideUp 0.8s ease forwards 0.25s;
 }
 
-.captcha-display-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 14px;
+.welcome-underline {
+  width: 140px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  margin: 18px auto 16px;
+  opacity: 0;
+  animation: fadeSlideUp 0.7s ease forwards 0.45s;
 }
 
-#captchaCanvas {
-  border-radius: 8px;
-  border: 1px solid var(--glass-border);
-  background: #020617;
+.welcome-tagline {
+  font-size: 1.02rem;
+  color: #bae6fd;
+  letter-spacing: 0.4px;
+  opacity: 0;
+  animation: fadeSlideUp 0.7s ease forwards 0.6s;
 }
 
-.captcha-error {
-  margin-top: 10px;
-  font-size: 0.86rem;
-  font-weight: 700;
-  color: #f87171;
-  min-height: 20px;
+@keyframes fadeSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .card-grid,
+  .results-layout,
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .portal-badge,
+  .helpline-badge {
+    text-align: left;
+  }
 }
