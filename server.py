@@ -180,9 +180,8 @@ def check_phone():
     matches = [
         r for r in reports
         if digits_only and digits_only in "".join(ch for ch in r.get("target", "") if ch.isdigit())
-    ]
-    
-  scam_types = sorted(list({m.get("scam_type", "General") for m in matches}))
+    ] 
+    scam_types = sorted(list({m.get("scam_type", "General") for m in matches}))
     send_telegram(
         f"Phone Checked\n"
         f"Number: {formatted}\n"
