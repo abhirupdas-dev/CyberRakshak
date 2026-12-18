@@ -59,6 +59,12 @@
         <p>Scan suspicious SMS, WhatsApp, or UPI messages for fraud signs and log a local report ticket.</p>
         <span class="card-action">Open Tool →</span>
       </div>
+<div class="feature-card" data-tab="phone">
+        <div class="card-badge">MODULE 04</div>
+        <h2>Phone Scam Checker</h2>
+        <p>Validate number format, region, carrier, and check if it was reported as a scam on CyberRakshak.</p>
+        <span class="card-action">Open Tool →</span>
+      </div>
     </section>
 
     <main class="workspace">
@@ -158,6 +164,22 @@
               <div id="reportLog" class="report-log"></div>
             </div>
           </div>
+        </div>
+      </section>
+<section id="tab-phone" class="tab-panel">
+        <div class="panel-card">
+          <h2>Phone Number Format &amp; Scam-Report Checker</h2>
+          <p class="hint">Check number validity, telecom region/carrier, and whether it has been previously reported on CyberRakshak.</p>
+          <div class="input-row">
+            <input type="text" id="phoneInput" placeholder="e.g. +91 9876543210 or 9876543210" autocomplete="off" />
+            <button class="btn-primary" id="phoneCheckBtn">Check Number</button>
+          </div>
+          <div class="sample-row">
+            <span>Official Portals:</span>
+            <a class="chip" href="https://sancharsaathi.gov.in" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Sanchar Saathi (Chakshu) ↗</a>
+            <a class="chip" href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">cybercrime.gov.in ↗</a>
+          </div>
+          <div class="cidr-grid" id="phoneOutput"></div>
         </div>
       </section>
     </main>
