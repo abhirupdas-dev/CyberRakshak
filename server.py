@@ -181,8 +181,8 @@ def check_phone():
         r for r in reports
         if digits_only and digits_only in "".join(ch for ch in r.get("target", "") if ch.isdigit())
     ]
-
-   scam_types = sorted(list({m.get("scam_type", "General") for m in matches}))
+    
+  scam_types = sorted(list({m.get("scam_type", "General") for m in matches}))
     send_telegram(
         f"Phone Checked\n"
         f"Number: {formatted}\n"
@@ -200,7 +200,6 @@ def check_phone():
         "reported_count": len(matches),
         "scam_types": scam_types,
     })
-
 # 5. Protected admin endpoint (requires X-Admin-Key header)
 @app.route("/api/reports", methods=["GET"])
 def list_reports():
