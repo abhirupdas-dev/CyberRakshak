@@ -10,6 +10,26 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+<div id="captchaOverlay" class="welcome-overlay">
+    <div class="captcha-card">
+      <div class="welcome-ornament">◆ &nbsp; ✦ &nbsp; ◆</div>
+      <h2 class="captcha-title">Security Verification</h2>
+      <p class="hint">Enter the code below to verify you are human and access CyberRakshak.</p>
+
+      <div class="captcha-display-row">
+        <canvas id="captchaCanvas" width="210" height="60"></canvas>
+        <button type="button" class="chip" id="refreshCaptchaBtn" title="New Code">↻ New</button>
+      </div>
+
+      <div class="input-row" style="margin-top: 12px;">
+        <input type="text" id="captchaInput" placeholder="Enter code shown above" autocomplete="off" />
+        <button type="button" class="btn-primary" id="verifyCaptchaBtn">Verify &amp; Enter</button>
+      </div>
+
+      <p id="captchaError" class="captcha-error"></p>
+    </div>
+  </div>
+
   <div id="welcomeOverlay" class="welcome-overlay">
     <div class="welcome-content">
       <div class="welcome-ornament">◆ &nbsp; ✦ &nbsp; ◆</div>

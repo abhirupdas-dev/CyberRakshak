@@ -1,10 +1,94 @@
+let currentCaptcha = "";
+
+function generateCaptcha() {
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  currentCaptcha = "";
+  for (let i = 0; i < 6; i++) {
+    currentCaptcha += chars.charAt(Math.floor(Math.random() * chars.length));
+  }
+
+  const canvas = document.getElementById("captchaCanvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+
+  ctx.fillStyle = "#020617";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  for (let i = 0; i < 5; i++) {
+    ctx.strokeStyle = "rgba(56, 189, 248, 0.35)";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(Math.random() * canvas.width, Math.random() * canvas.height);
+    ctx.lineTo(Math.random() * canvas.width, Math.random() * canvas.height);
+    ctx.stroke();
+  }
+
+  for (let i = 0; i < 30; i++) {
+    ctx.fillStyle = "rgba(148, 163, 184, 0.35)";
+    ctx.fillRect(Math.random() * canvas.width, Math.random() * canvas.height, 2, 2);
+  }
+
+  ctx.font = "bold 28px Consolas, monospace";
+  ctx.fillStyle = "#7dd3fc";
+  ctx.textBaseline = "middle";
+  for (let i = 0; i < currentCaptcha.length; i++) {
+    ctx.save();
+    const x = 22 + i * 28;
+    const y = 30 + (Math.random() * 8 - 4);
+    ctx.translate(x, y);
+    ctx.rotate((Math.random() - 0.5) * 0.35);
+    ctx.fillText(currentCaptcha[i], 0, 0);
+    ctx.restore();
+  }
+}
+
 window.addEventListener("load", () => {
-  const overlay = document.getElementById("welcomeOverlay");
-  if (!overlay) return;
-  const closeWelcome = () => overlay.classList.add("hide");
-  setTimeout(closeWelcome, 3200);
-  overlay.addEventListener("click", closeWelcome);
+  const captchaOverlay = document.getElementById("captchaOverlay");
+  const welcomeOverlay = document.getElementById("welcomeOverlay");
+  const input = document.getElementById("captchaInput");
+  const errorEl = document.getElementById("captchaError");
+  const verifyBtn = document.getElementById("verifyCaptchaBtn");
+  const refreshBtn = document.getElementById("refreshCaptchaBtn");
+
+  const startWelcome = () => {
+    if (!welcomeOverlay) return;
+    const closeWelcome = () => welcomeOverlay.classList.add("hide");
+    setTimeout(closeWelcome, 3200);
+    welcomeOverlay.addEventListener("click", closeWelcome);
+  };
+
+  if (sessionStorage.getItem("cr_verified") === "true" || !captchaOverlay) {
+    if (captchaOverlay) captchaOverlay.classList.add("hide");
+    startWelcome();
+    return;
+  }
+
+  generateCaptcha();
+
+  const checkCaptcha = () => {
+    const entered = input.value.trim().toUpperCase();
+    if (entered === currentCaptcha) {
+      sessionStorage.setItem("cr_verified", "true");
+      captchaOverlay.classList.add("hide");
+      errorEl.textContent = "";
+      startWelcome();
+    } else {
+      errorEl.textContent = "Incorrect code. Please try again.";
+      input.value = "";
+      generateCaptcha();
+    }
+  };
+
+  verifyBtn.addEventListener("click", checkCaptcha);
+  refreshBtn.addEventListener("click", () => {
+    errorEl.textContent = "";
+    generateCaptcha();
+  });
+  input.addEventListener("keydown", e => {
+    if (e.key === "Enter") checkCaptcha();
+  });
 });
+
 let scansCount = 0;
 let threatsCount = 0;
 
